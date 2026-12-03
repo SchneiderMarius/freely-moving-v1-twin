@@ -1,0 +1,42 @@
+# ---- Raw recordings are NOT redistributed ----
+# Parker et al. 2022:  Dryad doi:10.5061/dryad.sf7m0cg92
+# Allen Brain Observatory: Visual Coding Neuropixels
+data/raw/
+data/Niell_dataset/mouse-data-*/
+allen_extracted_data/
+allen_neuropixels_cache/
+*.h5
+
+# ---- The canonical checkpoint IS committed (~20 MB): it is what lets the
+# ---- replay stages be rerun without the raw recordings.
+weights_behave/*
+!weights_behave/*.pth
+!weights_behave/*_summary.pkl
+
+# ---- Replay and analysis outputs are excluded by default (the full grating
+# ---- replay is ~17 GB) EXCEPT the small derived files the figure notebooks
+# ---- load, so the paper figures rebuild from a clone with no GPU.
+data/results/**
+!data/results/**/
+!data/results/BehavioralTwinV1/tuning_stationary/tuning_all_states.pkl
+!data/results/BehavioralTwinV1/tuning_stationary/crf_fit_speed_stationary_logC.pkl
+!data/results/BehavioralTwinV1/grating_replay/behavior_grid_results.pkl
+!data/results/BehavioralTwinV1/grating_replay/behavioral_tuning_metrics.pkl
+!data/results/BehavioralTwinV1/hij_published.json
+!data/results/BehavioralTwinV1/hij_ext.json
+!data/results/BehavioralTwinV1/allen_rsa/*.json
+!data/results/BehavioralTwinV1/allen_rsa/allen_rsa_results.pkl
+!data/results/BehavioralTwinV1/allen_rsa/cross_mouse_rsa.pkl
+!data/results/BehavioralTwinV1/allen_rsa/model_predictions.npz
+!data/results/BehavioralTwinV1/multiseed/multiseed_gain_vs_sf.json
+!data/results/general/allen_data/metadata.json
+!data/results/general/allen_data/*_responses_hz_responsive.npy
+
+# ---- Generated figures are not committed; the notebooks write them.
+figures/
+runs/
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
